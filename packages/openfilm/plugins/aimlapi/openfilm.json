@@ -1,0 +1,224 @@
+{
+  "order": 26,
+  "icon": "plug",
+  "title": {
+    "en": "AI/ML API",
+    "zh-CN": "AI/ML API",
+    "ja": "AI/ML API",
+    "ko": "AI/ML API",
+    "es": "AI/ML API"
+  },
+  "summary": {
+    "en": "Research and materials from one connector: the agent searches the web, reads pages and documents, and can run image, video, music and speech models.",
+    "zh-CN": "一个连接器拿资料和素材：智能体搜网页、读页面和文档，还能调用图像、视频、音乐和语音模型。",
+    "ja": "ひとつのコネクタで調べものと素材：Web を検索し、ページや文書を読み、画像・映像・音楽・音声のモデルも使えます。",
+    "ko": "커넥터 하나로 자료와 소재: 웹을 검색하고 페이지와 문서를 읽고, 이미지·영상·음악·음성 모델도 씁니다.",
+    "es": "Investigación y material con un solo conector: el agente busca en la web, lee páginas y documentos y puede usar modelos de imagen, vídeo, música y voz."
+  },
+  "details": {
+    "en": "When to use it: you research a topic, a brand or a trend for a film, or want a model OpenFilm has no service for. Model lookups and account checks are free; generation, chat, embeddings and tool runs are paid from your AI/ML API account.\nHow: Connect and sign in once in your browser, then just ask in the chat, for example \"Read this product page and turn it into a 30-second script\". The agent asks you before it runs anything that may cost money or change something.",
+    "zh-CN": "什么时候用：为片子查一个话题、品牌或趋势，或者想用 OpenFilm 没有接入的模型。查模型和查账户免费；生成、对话、向量和运行工具从你的 AI/ML API 账户扣费。\n怎么用：点「连接」在浏览器里登录一次，之后在对话里直接说，比如「读一下这个产品页，写成 30 秒的脚本」。会花钱或改动东西之前，智能体会先问你。",
+    "ja": "使うとき：映像のためにテーマ・ブランド・トレンドを調べるとき、OpenFilm にないモデルを使いたいとき。モデル検索とアカウント確認は無料、生成・チャット・埋め込み・ツール実行は AI/ML API アカウントに課金されます。\n使い方：「接続」でブラウザから一度サインインし、あとはチャットで頼むだけ。例：「この製品ページを読んで 30 秒の台本にして」。費用がかかることや何かを変えることの前には確認されます。",
+    "ko": "언제: 영상을 위해 주제·브랜드·트렌드를 조사할 때, 또는 OpenFilm에 없는 모델을 쓰고 싶을 때. 모델 검색과 계정 확인은 무료이고, 생성·채팅·임베딩·도구 실행은 AI/ML API 계정에 청구됩니다.\n사용법: 「연결」을 눌러 브라우저에서 한 번 로그인한 뒤 대화에서 바로 말하면 됩니다. 예: \"이 제품 페이지를 읽고 30초 대본으로 만들어 줘\". 비용이 들거나 무언가를 바꾸기 전에는 먼저 묻습니다.",
+    "es": "Cuándo: investigas un tema, una marca o una tendencia para una película, o quieres un modelo que OpenFilm no tiene. Buscar modelos y consultar la cuenta es gratis; generar, chatear, los embeddings y ejecutar herramientas se cobran en tu cuenta de AI/ML API.\nCómo: conecta e inicia sesión una vez en el navegador; luego pídelo en el chat, por ejemplo «Lee esta página de producto y conviértela en un guion de 30 segundos». El agente te pregunta antes de algo que cueste dinero o cambie algo."
+  },
+  "examples": {
+    "zh-CN": [
+      {
+        "say": "读一下这个产品页，写成 30 秒的脚本",
+        "does": "把页面读成干净的文字，挑出卖点，写成按镜头分好的 30 秒脚本。"
+      },
+      {
+        "say": "看看最近 Reddit 和 YouTube 上大家怎么聊这个话题",
+        "does": "搜这两个平台上的帖子和视频，总结大家在说什么，给你几个开场的角度。"
+      },
+      {
+        "say": "找一个便宜又快的图像模型，给第三个镜头做一张背景",
+        "does": "按价格和速度比较图像模型，告诉你选哪个、要花多少，你同意后再生成。"
+      }
+    ],
+    "en": [
+      {
+        "say": "Read this product page and turn it into a 30-second script",
+        "does": "Reads the page as clean text, picks out what matters, and writes a 30-second script split into shots."
+      },
+      {
+        "say": "See what people say about this topic on Reddit and YouTube lately",
+        "does": "Searches posts and videos on both, sums up what people talk about, and suggests a few angles to open with."
+      },
+      {
+        "say": "Find a cheap, fast image model and make a background for shot three",
+        "does": "Compares image models by price and speed, says which one and what it costs, and makes it once you agree."
+      }
+    ],
+    "ja": [
+      {
+        "say": "この製品ページを読んで 30 秒の台本にして",
+        "does": "ページをきれいなテキストとして読み、要点を拾い、カットに分けた 30 秒の台本を書きます。"
+      },
+      {
+        "say": "このテーマが最近 Reddit と YouTube でどう語られているか見て",
+        "does": "両方の投稿と動画を検索し、話題をまとめ、冒頭の切り口をいくつか提案します。"
+      },
+      {
+        "say": "安くて速い画像モデルを探して、3 カット目の背景を作って",
+        "does": "画像モデルを価格と速度で比べ、どれをいくらで使うか伝え、了解を得てから作ります。"
+      }
+    ],
+    "ko": [
+      {
+        "say": "이 제품 페이지를 읽고 30초 대본으로 만들어 줘",
+        "does": "페이지를 깔끔한 텍스트로 읽고 핵심을 골라 샷으로 나눈 30초 대본을 씁니다."
+      },
+      {
+        "say": "요즘 Reddit과 YouTube에서 이 주제를 어떻게 이야기하는지 봐 줘",
+        "does": "두 곳의 글과 영상을 검색해 무엇을 이야기하는지 정리하고, 시작할 만한 각도를 몇 가지 제안합니다."
+      },
+      {
+        "say": "싸고 빠른 이미지 모델을 찾아서 세 번째 샷의 배경을 만들어 줘",
+        "does": "이미지 모델을 가격과 속도로 비교해 어떤 모델에 얼마인지 알려 주고, 동의하면 만듭니다."
+      }
+    ],
+    "es": [
+      {
+        "say": "Lee esta página de producto y conviértela en un guion de 30 segundos",
+        "does": "Lee la página como texto limpio, elige lo importante y escribe un guion de 30 segundos dividido en planos."
+      },
+      {
+        "say": "Mira qué dice la gente últimamente de este tema en Reddit y YouTube",
+        "does": "Busca publicaciones y vídeos en ambos, resume de qué se habla y propone algunos enfoques para empezar."
+      },
+      {
+        "say": "Busca un modelo de imagen barato y rápido y haz un fondo para el plano tres",
+        "does": "Compara modelos de imagen por precio y velocidad, te dice cuál y cuánto cuesta, y lo hace cuando aceptas."
+      }
+    ]
+  },
+  "showcase": {
+    "highlights": {
+      "zh-CN": [
+        {
+          "icon": "search",
+          "title": "查资料",
+          "text": "搜网页、抓整站，把任何页面读成干净的文字。"
+        },
+        {
+          "icon": "list",
+          "title": "读文档",
+          "text": "PDF、Office 文件和扫描件转成文字，带 OCR。"
+        },
+        {
+          "icon": "message",
+          "title": "看社交平台",
+          "text": "X、Reddit、Instagram、TikTok、YouTube 上的帖子和视频。"
+        },
+        {
+          "icon": "sparkles",
+          "title": "用模型",
+          "text": "图像、视频、音乐和语音模型，先按价格和速度比较再用。"
+        }
+      ],
+      "en": [
+        {
+          "icon": "search",
+          "title": "Research",
+          "text": "Searches the web, crawls sites and reads any page as clean text."
+        },
+        {
+          "icon": "list",
+          "title": "Read documents",
+          "text": "PDF, Office files and scans to text, with OCR."
+        },
+        {
+          "icon": "message",
+          "title": "Social platforms",
+          "text": "Posts and videos on X, Reddit, Instagram, TikTok and YouTube."
+        },
+        {
+          "icon": "sparkles",
+          "title": "Models",
+          "text": "Image, video, music and speech models, compared by price and speed first."
+        }
+      ],
+      "ja": [
+        {
+          "icon": "search",
+          "title": "調べもの",
+          "text": "Web を検索し、サイトを巡回し、どのページもきれいなテキストで読みます。"
+        },
+        {
+          "icon": "list",
+          "title": "文書を読む",
+          "text": "PDF・Office ファイル・スキャンを OCR 付きでテキストに。"
+        },
+        {
+          "icon": "message",
+          "title": "SNS",
+          "text": "X、Reddit、Instagram、TikTok、YouTube の投稿と動画。"
+        },
+        {
+          "icon": "sparkles",
+          "title": "モデル",
+          "text": "画像・映像・音楽・音声のモデルを、価格と速度で比べてから使います。"
+        }
+      ],
+      "ko": [
+        {
+          "icon": "search",
+          "title": "자료 조사",
+          "text": "웹을 검색하고 사이트를 훑고, 어떤 페이지든 깔끔한 텍스트로 읽습니다."
+        },
+        {
+          "icon": "list",
+          "title": "문서 읽기",
+          "text": "PDF·Office 파일·스캔본을 OCR로 텍스트로."
+        },
+        {
+          "icon": "message",
+          "title": "소셜 플랫폼",
+          "text": "X, Reddit, Instagram, TikTok, YouTube의 글과 영상."
+        },
+        {
+          "icon": "sparkles",
+          "title": "모델",
+          "text": "이미지·영상·음악·음성 모델을 가격과 속도로 먼저 비교해 씁니다."
+        }
+      ],
+      "es": [
+        {
+          "icon": "search",
+          "title": "Investiga",
+          "text": "Busca en la web, recorre sitios y lee cualquier página como texto limpio."
+        },
+        {
+          "icon": "list",
+          "title": "Lee documentos",
+          "text": "PDF, archivos de Office y escaneos a texto, con OCR."
+        },
+        {
+          "icon": "message",
+          "title": "Redes sociales",
+          "text": "Publicaciones y vídeos de X, Reddit, Instagram, TikTok y YouTube."
+        },
+        {
+          "icon": "sparkles",
+          "title": "Modelos",
+          "text": "Modelos de imagen, vídeo, música y voz, comparados antes por precio y velocidad."
+        }
+      ]
+    }
+  },
+  "about": "web search, page and document reading, social and SEO data, and AI models (AI/ML API's own MCP server); model lookups free, runs paid from the person's AI/ML API account",
+  "category": "tool",
+  "difficulty": 1,
+  "ease": 5,
+  "cost": "generation",
+  "audience": {
+    "en": "Anyone who researches before they make a video, or wants more models",
+    "zh-CN": "做视频前要查资料、或想用更多模型的人",
+    "ja": "映像を作る前に調べものをする人、もっと多くのモデルを使いたい人",
+    "ko": "영상을 만들기 전에 자료를 조사하거나 더 많은 모델을 쓰고 싶은 사람",
+    "es": "Quien investiga antes de hacer un vídeo, o quiere más modelos"
+  },
+  "on": false
+}

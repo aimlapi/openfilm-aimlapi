@@ -107,15 +107,15 @@ test('a skill of OpenFilm\'s own has no switch of its own: the plugin it goes wi
 test('every plugin made has a switch; what is not made yet is never on, and no agent hears of it', async () => {
   const h = home();
   const state = (id) => pluginStates(h).find((p) => p.id === id);
-  /* 0.4.0 has these four workbenches and six connectors, each connector off until got; the rest come later (none listed before then) */
+  /* 0.4.0 has these four workbenches and seven connectors, each connector off until got; the rest come later (none listed before then) */
   assert.deepEqual(PLUGINS.map((p) => [p.id, p.on]), [['screening', true], ['edit', true], ['canvas', true], ['color', false],
-    ['dropbox', false], ['frameio', false], ['notion', false], ['adobe', false], ['canva', false], ['vimeo', false]]);
+    ['dropbox', false], ['frameio', false], ['notion', false], ['adobe', false], ['canva', false], ['vimeo', false], ['aimlapi', false]]);
   const { CORE_SKILLS } = await import('./skills.mjs');
   /* the film's and the media's go with none: each is there while a plugin on needs it */
   assert.deepEqual(CORE_SKILLS.map((skill) => pluginOfSkill(skill)), [undefined, undefined, 'canvas']);
   assert.deepEqual(PLUGINS.map((p) => [p.id, p.skills, p.requires]),
     [['screening', [], ['film', 'media']], ['edit', [], ['film', 'media']], ['canvas', ['canvas'], ['media']], ['color', ['color'], ['film']],
-      ...['dropbox', 'frameio', 'notion', 'adobe', 'canva', 'vimeo'].map((id) => [id, [], []])]);
+      ...['dropbox', 'frameio', 'notion', 'adobe', 'canva', 'vimeo', 'aimlapi'].map((id) => [id, [], []])]);
   assert.throws(() => setPluginOn('sound', true, h), /no plugin/);
   /* a choice written by hand for one there is not is not followed */
   mkdirSync(h, { recursive: true });
@@ -195,7 +195,7 @@ test('each plugin of OpenFilm\'s own is in one category, and one made is rated, 
   /* by what it helps make, in the order a film is made */
   assert.deepEqual(Object.fromEntries(PLUGINS.map((p) => [p.id, p.profile?.category])), {
     screening: 'edit', edit: 'edit', canvas: 'material', color: 'picture',
-    dropbox: 'material', frameio: 'edit', notion: 'tool', adobe: 'picture', canva: 'picture', vimeo: 'tool',
+    dropbox: 'material', frameio: 'edit', notion: 'tool', adobe: 'picture', canva: 'picture', vimeo: 'tool', aimlapi: 'tool',
   });
 });
 
@@ -255,6 +255,15 @@ test('a connector is a plugin whose .mcp.json names its MCP servers: a remote on
   assert.deepEqual(Object.keys(read.notes ?? {}), ['notes', 'local']);
   assert.equal(read.editor, undefined, 'no .mcp.json: no connector');
   assert.equal(read.broken, undefined);
+});
+
+test('the AI/ML API connector is its own remote server, carries no key, and is off until got, said as costing money', () => {
+  const p = PLUGINS.find((x) => x.id === 'aimlapi');
+  assert.deepEqual(p?.mcpServers, { aimlapi: { type: 'http', url: 'https://mcp.aimlapi.com/mcp' } });
+  assert.equal(new URL(p.mcpServers.aimlapi.url).host, 'mcp.aimlapi.com');
+  assert.equal(p.on, false);
+  assert.equal(p.profile?.cost, 'generation');
+  assert.match(p.details?.en ?? '', /lookups and account checks are free; generation, chat, embeddings and tool runs are paid/);
 });
 
 test('a plugin\'s page words: examples said with what the agent does, and highlights and keys (showcase); what is not so is left out', () => {

@@ -4,7 +4,7 @@
  * (its own Pi, Claude Code, Codex…) uses it from then on, none of them holding the person's credentials.
  *
  * Signing in is the MCP authorization flow (OAuth 2.1 with PKCE; OpenFilm registers itself with the service's
- * authorization server, RFC 7591, as the six official connectors' servers allow), with a loopback redirect on this
+ * authorization server, RFC 7591, as the official connectors' servers allow), with a loopback redirect on this
  * computer (RFC 8252): `connect` opens the service's page in the browser and waits for the answer. What it gets (the
  * client registered, the tokens, the tools the server offers) is kept per connector in `<dataDir>/connectors/<id>.json`,
  * sealed with the system's keychain (main.mjs seal). Tokens are refreshed when they run out; a refresh refused means

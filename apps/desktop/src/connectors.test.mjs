@@ -2,7 +2,7 @@
 // server behind OAuth (registration, authorization with PKCE, tokens that run out and are refreshed).
 import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -206,4 +206,36 @@ test('the page reaches the connectors only from the window\'s own page, by a con
   await call('desktop:connectors:cancel', { id: 'notion' });
   await call('desktop:connectors:disconnect', { id: 'notion' });
   assert.deepEqual(calls, [['connect', 'notion'], ['cancel', 'notion'], ['disconnect', 'notion']]);
+});
+
+test('the AI/ML API connector\'s door puts the person\'s token only on mcp.aimlapi.com, and a redirect elsewhere does not carry it', async (t) => {
+  const { PLUGINS } = await import('openfilm/plugins');
+  /* the connectors as the app makes them (main.mjs): each plugin by its first remote server */
+  const defs = () => PLUGINS.flatMap((p) => {
+    const remote = Object.values(p.mcpServers ?? {}).find((server) => server.type === 'http');
+    return remote ? [{ id: p.id, title: p.title?.en ?? p.id, url: remote.url }] : [];
+  });
+  assert.equal(defs().find((d) => d.id === 'aimlapi')?.url, 'https://mcp.aimlapi.com/mcp');
+  /* the service stands in at 127.0.0.1 and sends the request on to another origin (another port); what each was sent is kept */
+  const seen = [];
+  const listen = (handle) => new Promise((done) => { const s = createServer(handle); s.listen(0, '127.0.0.1', () => done(s)); });
+  const elsewhere = await listen((req, res) => { seen.push(['elsewhere', req.headers.authorization]); res.writeHead(200, { 'content-type': 'application/json' }).end('{}'); });
+  const service = await listen((req, res) => {
+    seen.push(['service', req.headers.authorization]);
+    res.writeHead(302, { location: `http://127.0.0.1:${elsewhere.address().port}/mcp` }).end();
+  });
+  const asked = [];
+  const dataDir = mkdtempSync(join(tmpdir(), 'of-connectors-'));
+  mkdirSync(join(dataDir, 'connectors'), { recursive: true });
+  writeFileSync(join(dataDir, 'connectors', 'aimlapi.json'), JSON.stringify({ oauth: { tokens: { access_token: 'person-token', token_type: 'Bearer' }, tokensExpireAt: Date.now() + 3_600_000 } }));
+  const connectors = createConnectors({ dataDir, seal: (s) => Buffer.from(s), unseal: (b) => b.toString(), openExternal: () => {}, defs,
+    fetch: (url, init) => { asked.push(new URL(url).host); return fetch(String(url).replace('https://mcp.aimlapi.com', `http://127.0.0.1:${service.address().port}`), init); } });
+  t.after(async () => { await connectors.close(); service.close(); elsewhere.close(); rmSync(dataDir, { recursive: true, force: true }); });
+
+  const [given] = await connectors.forSession([{ name: 'aimlapi', plugin: 'aimlapi', type: 'http' }]);
+  assert.equal(given?.title, 'AI/ML API');
+  const answer = await fetch(given.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) });
+  assert.equal(answer.status, 200, await answer.clone().text());
+  assert.deepEqual(asked, ['mcp.aimlapi.com'], 'only its own host is asked');
+  assert.deepEqual(seen, [['service', 'Bearer person-token'], ['elsewhere', undefined]], 'the token is not carried to another host');
 });
